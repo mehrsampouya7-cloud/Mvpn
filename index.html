@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="MVPN - سرویس سریع، پایدار و مطمئن">
+  <meta name="theme-color" content="#080808">
+
+  <title>MVPN | سریع، پایدار، حرفه‌ای</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --gold: #f5c542;
+      --gold-light: #ffe27a;
+      --black: #070707;
+      --dark: #0d0d0d;
+      --card: #121212;
+      --card2: #181818;
+      --white: #ffffff;
+      --gray: #a5a5a5;
+      --border: rgba(255,255,255,.09);
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1150px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* ================= HEADER ================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 999;
+      background: rgba(7,7,7,.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(245,197,66,.12);
+    }
+
+    nav {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav ul a {
+      color: #ddd;
+      transition: .25s;
+      font-size: 15px;
+    }
+
+    nav ul a:hover {
+      color: var(--gold);
+    }
+
+    .nav-button {
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+    }
+
+    .nav-button:hover {
+      background: var(--gold);
+      color: #000 !important;
+    }
+
+    .menu-button {
+      display: none;
+      font-size: 28px;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          circle at 50% 35%,
+          rgba(245,197,66,.18),
+          transparent 32%
+        ),
+        radial-gradient(
+          circle at 20% 90%,
+          rgba(245,197,66,.07),
+          transparent 25%
+        );
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      border: 1px solid rgba(245,197,66,.12);
+      border-radius: 50%;
+      top: 17%;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow:
+        0 0 100px rgba(245,197,66,.08),
+        inset 0 0 100px rgba(245,197,66,.03);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 70px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      color: var(--gold);
+      background: rgba(245,197,66,.07);
+      border: 1px solid rgba(245,197,66,.3);
+      padding: 6px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 8vw, 82px);
+      line-height: 1.12;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-text {
+      max-width: 680px;
+      margin: auto;
+      color: var(--gray);
+      font-size: 18px;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 11px;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #050505;
+      font-weight: 900;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,.18);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+    }
+
+    /* ================= GENERAL ================= */
+
+    section {
+      padding: 105px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 5px;
+    }
+
+    .section-title h2 span {
+      color: var(--gold);
+    }
+
+    .section-title p {
+      color: var(--gray);
+    }
+
+    /* ================= FEATURES ================= */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      padding: 30px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #151515, #0d0d0d);
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-7px);
+      border-color: rgba(245,197,66,.45);
+      box-shadow: 0 15px 40px rgba(245,197,66,.07);
+    }
+
+    .feature-icon {
+      font-size: 34px;
+      margin-bottom: 13px;
+    }
+
+    .feature h3 {
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+
+    .feature p {
+      color: var(--gray);
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about {
+      max-width: 850px;
+      text-align: center;
+      margin: auto;
+    }
+
+    .about p {
+      color: #c5c5c5;
+      font-size: 17px;
+    }
+
+    .about strong {
+      color: var(--gold);
+    }
+
+    /* ================= PLANS ================= */
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .plan {
+      position: relative;
+      padding: 32px 25px;
+      text-align: center;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #171717, #0d0d0d);
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .plan:hover {
+      transform: translateY(-8px);
+      border-color: rgba(245,197,66,.55);
+    }
+
+    .plan.popular {
+      border-color: var(--gold);
+      box-shadow: 0 0 50px rgba(245,197,66,.08);
+    }
+
+    .badge {
+      position: absolute;
+      top: -14px;
+      right: 50%;
+      transform: translateX(50%);
+      padding: 4px 17px;
+      background: var(--gold);
+      color: #000;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .plan h3 {
+      color: var(--gold);
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-size: 38px;
+      font-weight: 900;
+      margin: 10px 0 18px;
+    }
+
+    .price small {
+      font-size: 13px;
+      color: var(--gray);
+      font-weight: normal;
+    }
+
+    .plan ul {
+      list-style: none;
+      margin-bottom: 25px;
+      color: #ccc;
+    }
+
+    .plan li {
+      margin: 9px 0;
+    }
+
+    .plan li::before {
+      content: "✓";
+      color: var(--gold);
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    /* ================= STATS ================= */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      text-align: center;
+    }
+
+    .stat {
+      padding: 25px 15px;
+      border-radius: 15px;
+      background: #101010;
+      border: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 30px;
+    }
+
+    .stat span {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    /* ================= FAQ ================= */
+
+    .faq {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .faq-item {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      font-weight: bold;
+    }
+
+    .faq-question span {
+      color: var(--gold);
+      font-size: 22px;
+      transition: .25s;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 20px;
+      color: var(--gray);
+      transition: .3s;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 150px;
+      padding-bottom: 20px;
+    }
+
+    .faq-item.active .faq-question span {
+      transform: rotate(45deg);
+    }
+
+    /* ================= SUPPORT ================= */
+
+    .support {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      padding: 50px 30px;
+      border-radius: 22px;
+      border: 1px solid rgba(245,197,66,.2);
+      background:
+        radial-gradient(circle at center, rgba(245,197,66,.1), transparent 60%),
+        #111;
+    }
+
+    .support h2 {
+      font-size: 34px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .support p {
+      color: var(--gray);
+      margin-bottom: 25px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 30px 0;
+      text-align: center;
+      color: #777;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ================= ANIMATION ================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 850px) {
+
+      .menu-button {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 75px;
+        right: 0;
+        left: 0;
+        padding: 20px;
+        background: #090909;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .features,
+      .plans {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .plan.popular {
+        transform: none;
+      }
+
+      .hero-text {
+        font-size: 16px;
+      }
+
+      .section-title h2 {
+        font-size: 31px;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      .container {
+        width: min(100% - 28px, 1150px);
+      }
+
+      .hero h1 {
+        font-size: 47px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .buttons {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+  <div class="container">
+    <nav>
+
+      <a href="#home" class="logo">MVPN</a>
+
+      <div
+        class="menu-button"
+        onclick="toggleMenu()">
+        ☰
+      </div>
+
+      <ul id="menu">
+
+        <li>
+          <a href="#home">خانه</a>
+        </li>
+
+        <li>
+          <a href="#features">مزایا</a>
+        </li>
+
+        <li>
+          <a href="#about">درباره ما</a>
+        </li>
+
+        <li>
+          <a href="#plans">پلن‌ها</a>
+        </li>
+
+        <li>
+          <a href="#faq">سوالات متداول</a>
+        </li>
+
+        <li>
+          <a href="#support" class="nav-button">
+            پشتیبانی
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+  </div>
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+  <div class="container">
+
+    <div class="hero-content reveal">
+
+      <div class="hero-badge">
+        ⚡ سریع • پایدار • حرفه‌ای
+      </div>
+
+      <h1>
+        با <span>MVPN</span><br>
+        بهتر وصل شو
+      </h1>
+
+      <p class="hero-text">
+        تجربه‌ای سریع، پایدار و مطمئن با MVPN.
+        پلن مناسب خودت را انتخاب کن و با چند کلیک شروع کن.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#plans" class="btn">
+          مشاهده پلن‌ها
+        </a>
+
+        <a href="#support" class="btn btn-outline">
+          پشتیبانی
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section id="features">
+
+  <div class="container">
+
+    <div class="section-title reveal">
+
+      <h2>
+        چرا <span>MVPN؟</span>
+      </h2>
+
+      <p>
+        همه چیز برای یک تجربه بهتر
+      </p>
+
+    </div>
+
+
+    <div class="features">
+
+      <div class="feature reveal">
+
+        <div class="feature-icon">
+          ⚡
+        </div>
+
+        <h3>
+          سرعت بالا
+        </h3>
+
+        <p>
+          سرویس‌هایی مناسب برای تجربه‌ای سریع و روان.
+        </p>
+
+      </div>
+
+
+      <div class="feature reveal">
+
+        <div class="feature-icon">
+          🛡️
+        </div>
+
+        <h3>
+          پایدار و مطمئن
+        </h3>
+
+        <p>
+          تمرکز روی پایداری و تجربه ساده برای کاربران.
+        </p>
+
+      </div>
+
+
+      <div class="feature reveal">
+
+        <div class="feature-icon">
+          💬
+        </div>
+
+        <h3>
+          پشتیبانی
+        </h3>
+
+        <p>
+          برای سوالات و مشکلات، پشتیبانی در کنار شماست.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+  <div class="container">
+
+    <div class="section-title reveal">
+
+      <h2>
+        درباره <span>MVPN</span>
+      </h2>
+
+      <p>
+        ساده، حرفه‌ای و قابل اعتماد
+      </p>
+
+    </div>
+
+
+    <div class="about reveal">
+
+      <p>
+
+        <strong>MVPN</strong>
+        با تمرکز روی کیفیت، سادگی و پایداری ساخته شده است.
+        هدف ما این است که انتخاب پلن و استفاده از سرویس
+        برای شما سریع و بدون دردسر باشد.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section>
+
+  <div class="container">
+
+    <div class="stats">
+
+      <div class="stat reveal">
+        <strong>24/7</strong>
+        <span>پشتیبانی</span>
+      </div>
+
+      <div class="stat reveal">
+        <strong>⚡</strong>
+        <span>سرعت بالا</span>
+      </div>
+
+      <div class="stat reveal">
+        <strong>99%</strong>
+        <span>تجربه پایدار</span>
+      </div>
+
+      <div class="stat reveal">
+        <strong>∞</strong>
+        <span>تجربه بهتر</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= PLANS ================= -->
+
+<section id="plans">
+
+  <div class="container">
+
+    <div class="section-title reveal">
+
+      <h2>
+        پلن‌های <span>MVPN</span>
+      </h2>
+
+      <p>
+        پلن مناسب خودت را انتخاب کن
+      </p>
+
+    </div>
+
+
+    <div class="plans">
+
+      <!-- PLAN 1 -->
+
+      <div class="plan reveal">
+
+        <h3>
+          اقتصادی
+        </h3>
+
+        <div class="price">
+          ۹۹,۰۰۰
+          <small>تومان</small>
+        </div>
+
+        <ul>
+
+          <li>
+            ۳۰ روز اعتبار
+          </li>
+
+          <li>
+            سرعت مناسب
+          </li>
+
+          <li>
+            پشتیبانی آنلاین
+          </li>
+
+          <li>
+            فعال‌سازی سریع
+          </li>
+
+        </ul>
+
+        <a href="#support" class="btn">
+          خرید پلن
+        </a>
+
+      </div>
+
+
+      <!-- PLAN 2 -->
+
+      <div class="plan popular reveal">
+
+        <div class="badge">
+          محبوب‌ترین
+        </div>
+
+        <h3>
+          حرفه‌ای
+        </h3>
+
+        <div class="price">
+          ۱۷۹,۰۰۰
+          <small>تومان</small>
+        </div>
+
+        <ul>
+
+          <li>
+            ۶۰ روز اعتبار
+          </li>
+
+          <li>
+            سرعت بالا
+          </li>
+
+          <li>
+            پشتیبانی ویژه
+          </li>
+
+          <li>
+            اتصال پایدار
+          </li>
+
+        </ul>
+
+        <a href="#support" class="btn">
+          خرید پلن
+        </a>
+
+      </div>
+
+
+      <!-- PLAN 3 -->
+
+      <div class="plan reveal">
+
+        <h3>
+          پریمیوم
+        </h3>
+
+        <div class="price">
+          ۲۹۹,۰۰۰
+          <small>تومان</small>
+        </div>
+
+        <ul>
+
+          <li>
+            ۹۰ روز اعتبار
+          </li>
+
+          <li>
+            بالاترین سرعت
+          </li>
+
+          <li>
+            پشتیبانی VIP
+          </li>
+
+          <li>
+            اتصال پایدار
+          </li>
+
+        </ul>
+
+        <a href="#support" class="btn">
+          خرید پلن
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= FAQ ================= -->
+
+<section id="faq">
+
+  <div class="container">
+
+    <div class="section-title reveal">
+
+      <h2>
+        سوالات <span>متداول</span>
+      </h2>
+
+      <p>
+        پاسخ سوالات رایج کاربران
+      </p>
+
+    </div>
+
+
+    <div class="faq">
+
+
+      <div class="faq-item reveal">
+
+        <div
+          class="faq-question"
+          onclick="toggleFaq(this)">
+
+          <span>
+            چطور پلن خریداری کنم؟
+          </span>
+
+          <span>
+            +
+          </span>
+
+        </div>
+
+        <div class="faq-answer">
+
+          برای خرید می‌توانی از دکمه خرید هر پلن استفاده کنی.
+          در نسخه فعلی این دکمه به بخش پشتیبانی هدایت می‌شود.
+
+        </div>
+
+      </div>
+
+
+      <div class="faq-item reveal">
+
+        <div
+          class="faq-question"
+          onclick="toggleFaq(this)">
+
+          <span>
+            پشتیبانی چگونه انجام می‌شود؟
+          </span>
+
+          <span>
+            +
+          </span>
+
+        </div>
+
+        <div class="faq-answer">
+
+          می‌توان این قسمت را به تلگرام،
+          واتساپ یا سیستم تیکت متصل کرد.
+
+        </div>
+
+      </div>
+
+
+      <div class="faq-item reveal">
+
+        <div
+          class="faq-question"
+          onclick="toggleFaq(this)">
+
+          <span>
+            آیا سایت روی موبایل هم کار می‌کند؟
+          </span>
+
+          <span>
+            +
+          </span>
+
+        </div>
+
+        <div class="faq-answer">
+
+          بله. طراحی سایت کاملاً واکنش‌گراست
+          و برای موبایل، تبلت و کامپیوتر بهینه شده است.
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= SUPPORT ================= -->
+
+<section id="support">
+
+  <div class="container">
+
+    <div class="support reveal">
+
+      <h2>
+        آماده‌ای شروع کنی؟
+      </h2>
+
+      <p>
+        اگر درباره پلن‌ها یا سرویس سوالی داری،
+        با پشتیبانی MVPN در ارتباط باش.
+      </p>
+
+      <!-- لینک پشتیبانی خودت را اینجا قرار بده -->
+      <a
+        href="#"
+        class="btn">
+
+        ارتباط با پشتیبانی
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+  <div class="container">
+
+    © 2026 تمامی حقوق برای
+    <span>MVPN</span>
+    محفوظ است.
+
+  </div>
+
+</footer>
+
+
+<script>
+
+  /* Mobile Menu */
+
+  function toggleMenu() {
+
+    document
+      .getElementById("menu")
+      .classList
+      .toggle("active");
+
+  }
+
+
+  /* FAQ */
+
+  function toggleFaq(element) {
+
+    const item =
+      element.parentElement;
+
+    item.classList.toggle("active");
+
+  }
+
+
+  /* Scroll Animation */
+
+  const observer =
+    new IntersectionObserver(
+
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.12
+      }
+
+    );
+
+
+  document
+    .querySelectorAll(".reveal")
+    .forEach(element => {
+
+      observer.observe(element);
+
+    });
+
+
+  /* Close mobile menu after click */
+
+  document
+    .querySelectorAll("#menu a")
+    .forEach(link => {
+
+      link.addEventListener(
+        "click",
+        () => {
+
+          document
+            .getElementById("menu")
+            .classList
+            .remove("active");
+
+        }
+      );
+
+    });
+
+</script>
+
+</body>
+  </html>
